@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Site Seized — International Bureau of Covert Operations</title>
+<style>
+  body{margin:0;font-family:monospace;background:#0a0a0a;color:#eaeaea;overflow-x:hidden}
+  .banner{background:#8b0000;color:white;text-align:center;padding:18px;font-size:1.3rem;font-weight:bold;letter-spacing:2px;position:relative;z-index:10}
+  .wrap{max-width:900px;margin:0 auto;padding:20px}
+  h1{color:#ff4444;text-transform:uppercase;letter-spacing:3px;font-size:1.6rem;margin-top:20px}
+  p{line-height:1.5;font-size:1rem;color:#ccc}
+  .warning{border:2px solid #ff4444;padding:14px;border-radius:8px;margin:20px 0;background:#1a0a0a;color:#ffcccc;text-align:center}
+  .pin-panel{margin-top:24px;padding:16px;background:#111;border-radius:10px;border:1px solid #333}
+  label{font-size:.9rem;color:#aaa}
+  input[type="text"]{padding:8px;border-radius:6px;border:1px solid #333;background:#222;color:#fff;min-width:100px}
+  button{padding:8px 12px;border-radius:6px;border:none;cursor:pointer;font-weight:bold}
+  .go{background:#ff4444;color:#fff}
+  .hint{background:#333;color:#eee;margin-left:8px}
+  .modal{position:fixed;top:0;left:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.8);z-index:50}
+  .modal .box{background:#111;padding:20px;border-radius:10px;max-width:420px;color:#fff;border:1px solid #444;text-align:center}
+  .close{margin-top:12px;padding:8px 14px;border-radius:6px;background:#444;color:#eee;border:none;cursor:pointer}
+  .glitch{position:relative;color:#fff;font-size:2rem;font-weight:bold;text-transform:uppercase;animation:glitch 1s infinite}
+  @keyframes glitch {
+    0% {text-shadow:2px 0 red, -2px 0 cyan;}
+    20% {text-shadow:-2px 0 red, 2px 0 cyan;}
+    40% {text-shadow:2px 0 red, -2px 0 cyan;}
+    60% {text-shadow:-2px 0 red, 2px 0 cyan;}
+    80% {text-shadow:2px 0 red, -2px 0 cyan;}
+    100% {text-shadow:-2px 0 red, 2px 0 cyan;}
+  }
+</style>
+</head>
+<body>
+  <div class="banner">THIS DOMAIN HAS BEEN SEIZED BY THE INTERNATIONAL BUREAU OF COVERT OPERATIONS</div>
+  <div class="wrap">
+    <h1 class="glitch">Access Restricted</h1>
+    <p>
+      The International Bureau of Covert Operations (IBCO) has assumed control of this website as part of an ongoing 
+      investigation into clandestine activities. Unauthorized attempts to access hidden data will be monitored.
+    </p>
+    <div class="warning">
+      ⚠️ This domain has been seized. All interactions will be monitored and reported to the authorities 
+    </div>
+
+    <div class="pin-panel">
+      <label for="pin">Enter authorization code:</label>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <input id="pin" type="text" inputmode="numeric" maxlength="6" placeholder="••••" />
+        <button id="try" class="go">Submit</button>
+        <button id="hint" class="hint">Hint</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="box">
+      <div id="modalContent"></div>
+      <button id="close" class="close">Close</button>
+    </div>
+  </div>
+
+<script>
+  // Fictional authorization codes — cosmetic only.
+  const codes = {
+    "1337": "Hacker identified reporting to authorities.",
+    "0902": "Happy birthday.",
+    "0001": "Legacy Code 0001 accepted: Pin enabled at dead drop location."
+  };
+
+  const modal = document.getElementById('modal');
+  const modalContent = document.getElementById('modalContent');
+  const pinInput = document.getElementById('pin');
+
+  document.getElementById('try').addEventListener('click', () => {
+    const val = (pinInput.value || "").trim();
+    if(codes[val]){
+      showModal(codes[val]);
+    } else {
+      showModal("ACCESS DENIED — Unauthorized code detected.");
+    }
+  });
+
+  document.getElementById('hint').addEventListener('click', () => {
+    showModal("Hint: Hidden in plain site");
+  });
+
+  document.getElementById('close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+
+  function showModal(txt){
+    modalContent.textContent = txt;
+    modal.style.display = "flex";
+  }
+  function closeModal(){
+    modal.style.display = "none";
+  }
+</script>
+</body>
+</html>
